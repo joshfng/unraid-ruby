@@ -1,0 +1,9 @@
+/.bundle/
+/vendor/
+/tmp/
+/coverage/
+/pkg/
+*.gem
+.env
+.rspec_status
+CLAUDE.md
