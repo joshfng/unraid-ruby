@@ -7,7 +7,7 @@ module Unraid
       ACTIONS = %i[start stop restart pause unpause].freeze
 
       def containers(fields: FIELDS)
-        query("query { docker { containers { #{selection(fields)} } } }").dig(:docker, :containers)
+        query("query { docker { containers { #{selection(fields)} } } }").dig(:docker, :containers) || []
       end
 
       def container(id_or_name, fields: FIELDS)
@@ -49,12 +49,12 @@ module Unraid
       end
 
       def networks
-        query("query { docker { networks { id name driver scope } } }").dig(:docker, :networks)
+        query("query { docker { networks { id name driver scope } } }").dig(:docker, :networks) || []
       end
 
       def update_statuses
         query("query { docker { containerUpdateStatuses { name updateStatus } } }")
-          .dig(:docker, :containerUpdateStatuses)
+          .dig(:docker, :containerUpdateStatuses) || []
       end
 
       private

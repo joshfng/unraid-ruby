@@ -51,7 +51,7 @@ API returns them.
 ### System
 
 ```ruby
-unraid.system.version            # => { unraid: "7.3.4", api: "4.37.5", kernel: "6.12..." }
+unraid.system.version            # => { unraid: "7.3.4", api: "4.37.12", kernel: "6.12..." }
 unraid.system.info               # OS, CPU, versions
 unraid.system.metrics            # CPU % and memory usage
 unraid.system.online?

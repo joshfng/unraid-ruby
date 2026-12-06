@@ -4,7 +4,7 @@ require "json"
 require "graphql"
 require "unraid"
 
-# Unraid API schema (unraid/api v4.37.5, api/generated-schema.graphql), used to
+# Unraid API schema (unraid/api v4.37.12, api/generated-schema.graphql), used to
 # validate every document the client sends.
 # graphql-ruby rejects deprecated non-null arguments even when they have defaults,
 # so those deprecations are dropped before loading.

@@ -15,6 +15,16 @@ RSpec.describe Unraid::Resources do
       expect(client.docker.containers).to eq([tdarr])
     end
 
+    it "returns empty lists when Docker is disabled" do
+      transport.reply(docker: nil).reply(docker: nil).reply(docker: nil)
+      expect([client.docker.containers, client.docker.networks, client.docker.update_statuses]).to eq([[], [], []])
+    end
+
+    it "raises NotFoundError for a name when Docker is disabled" do
+      transport.reply(docker: nil)
+      expect { client.docker.start("tdarr") }.to raise_error(Unraid::NotFoundError)
+    end
+
     it "finds a container by name with or without a slash" do
       transport.reply(docker: { containers: [tdarr] }).reply(docker: { containers: [tdarr] })
       expect(client.docker.find("tdarr")).to eq(tdarr)
