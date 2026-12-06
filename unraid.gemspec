@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
     "source_code_uri" => spec.homepage,
     "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
     "bug_tracker_uri" => "#{spec.homepage}/issues",
+    "documentation_uri" => "https://rubydoc.info/gems/unraid",
     "rubygems_mfa_required" => "true"
   }
 end

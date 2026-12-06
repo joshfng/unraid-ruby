@@ -1,5 +1,8 @@
 # unraid-ruby
 
+[![Gem Version](https://img.shields.io/gem/v/unraid)](https://rubygems.org/gems/unraid)
+[![CI](https://github.com/joshfng/unraid-ruby/actions/workflows/ci.yml/badge.svg)](https://github.com/joshfng/unraid-ruby/actions/workflows/ci.yml)
+
 A small, dependency-free Ruby client for the Unraid OS GraphQL API. The API is
 built into Unraid OS 7.2 and later.
 
@@ -29,7 +32,8 @@ status and monitoring scripts.
 gem "unraid"
 ```
 
-Or run `gem install unraid`.
+Or run `gem install unraid`. The gem is published at
+[rubygems.org/gems/unraid](https://rubygems.org/gems/unraid).
 
 ## Usage
 
