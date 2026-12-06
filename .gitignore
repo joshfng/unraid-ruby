@@ -7,3 +7,13 @@
 .env
 .rspec_status
 CLAUDE.md
+/doc/
+/.yardoc/
+.env.*
+.ruby-lsp/
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+*.swp
+.DS_Store
