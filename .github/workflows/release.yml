@@ -6,10 +6,12 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: release
     steps:
       - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
@@ -26,6 +28,15 @@ jobs:
           fi
           gem build unraid.gemspec -o "unraid-$version.gem"
           awk -v v="$version" '$0 ~ "^## " v " " {f=1; next} /^## /{f=0} f' CHANGELOG.md > notes.md
+      - uses: rubygems/configure-rubygems-credentials@v1
+      - name: Push to RubyGems
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          if curl -fsS "https://rubygems.org/api/v2/rubygems/unraid/versions/$version.json" >/dev/null 2>&1; then
+            echo "unraid $version is already on RubyGems"
+          else
+            gem push "unraid-$version.gem"
+          fi
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}

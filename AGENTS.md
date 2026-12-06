@@ -62,6 +62,13 @@ curl -fsSL -o spec/fixtures/schema.graphql \
 Update the version noted in `spec/spec_helper.rb`, then run the specs and fix
 anything the new schema rejects.
 
+## Releasing
+
+Bump `Unraid::VERSION`, add a `## <version> - <date>` entry to `CHANGELOG.md`,
+commit, then push a matching `v<version>` tag. The `Release` workflow runs the
+specs, publishes to RubyGems through trusted publishing and creates the GitHub
+release with the `.gem` attached.
+
 ## Verify before finishing
 
 ```console
